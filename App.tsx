@@ -18,10 +18,8 @@ import { Artist } from './types';
 // ==========================================
 // Logo 加载逻辑 (适配 Zeabur / 生产环境)
 // ==========================================
-// 1. 本地路径：直接指向根目录下的 logo.png
-const LOCAL_LOGO = "/logo.png";
-// 2. 远程备份：如果本地找不到，将使用此 Google Drive 直连地址，确保 Logo 永不掉线
-const REMOTE_LOGO = "https://lh3.googleusercontent.com/d/1ehWuP-EWRikGXLvprNXuLiunjaQmZ_Qv";
+// 1. Logo 路径：指向 public 目录下的 logo.png
+const LOGO_PATH = "/logo.png";
 
 
 // ==========================================
@@ -515,8 +513,9 @@ const App: React.FC = () => {
   };
 
   // Logo 状态管理
-  const [logoSrc, setLogoSrc] = useState(LOCAL_LOGO);
-  const [isUsingRemote, setIsUsingRemote] = useState(false);
+  const [logoSrc, setLogoSrc] = useState(LOGO_PATH);
+  // Removed isUsingRemote state as we no longer have a remote fallback
+
   const [logoError, setLogoError] = useState(false);
 
   const [purchasingIndex, setPurchasingIndex] = useState<number | null>(null);
@@ -534,16 +533,9 @@ const App: React.FC = () => {
   }, [selectedArtist]);
 
   const handleLogoError = () => {
-    // 只有在尝试本地路径失败时才切换到远程
-    if (!isUsingRemote) {
-      console.log("Local logo.png not found at root, switching to remote backup.");
-      setLogoSrc(REMOTE_LOGO);
-      setIsUsingRemote(true);
-    } else {
-      // 如果远程也失败了，最终回退到文字显示
-      console.log("All logo sources failed.");
-      setLogoError(true);
-    }
+    // 如果 logo 加载失败，回退到文字或默认图标显示
+    console.warn("Logo failed to load, switching to fallback icon.");
+    setLogoError(true);
   };
 
   const handlePurchase = (index: number) => {
