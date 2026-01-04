@@ -21,7 +21,66 @@ const ArtistCard: React.FC<ArtistCardProps> = ({ artist, onClick, jumpHint, onCl
 
   // If this is the modal version (has onClose), use different layout
   if (onClose) {
-    // ... modal code ...
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8 bg-black/90 backdrop-blur-md overflow-y-auto"
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ scale: 0.9, y: 20 }}
+          animate={{ scale: 1, y: 0 }}
+          exit={{ scale: 0.9, y: 20 }}
+          className="relative w-full max-w-4xl bg-[#1a1b3b] border border-white/10 shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 z-50 p-2 bg-black/50 text-white/50 hover:text-white rounded-full transition-colors"
+          >
+            <ArrowUpRight className="w-6 h-6 rotate-45" />
+          </button>
+
+          {/* Left Side: Image */}
+          <div className="w-full md:w-1/2 h-[300px] md:h-auto overflow-hidden">
+            <img
+              src={artist.image}
+              alt={artist.name}
+              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+            />
+          </div>
+
+          {/* Right Side: content - Scrollable */}
+          <div className="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto custom-scrollbar flex flex-col">
+            <div className="flex items-center gap-4 mb-4">
+              <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-brand-highlight px-3 py-1 bg-brand-highlight/10">
+                {artist.day}
+              </span>
+            </div>
+
+            <h2 className="font-heading text-4xl md:text-5xl font-bold uppercase text-white mb-2 leading-tight tracking-tighter">
+              {artist.name}
+            </h2>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-highlight mb-8">
+              {artist.genre}
+            </p>
+
+            <div className="space-y-6 text-gray-300 leading-relaxed font-light">
+              <p className="text-lg text-white font-medium italic border-l-2 border-brand-highlight pl-4">
+                {artist.description}
+              </p>
+
+              <div className="text-sm md:text-base whitespace-pre-line opacity-90 pb-10">
+                {artist.tooltip}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    );
   }
 
   return (
@@ -59,7 +118,7 @@ const ArtistCard: React.FC<ArtistCardProps> = ({ artist, onClick, jumpHint, onCl
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-4 left-4 right-4 z-20 bg-black/95 backdrop-blur-lg border border-brand-highlight/30 p-4 rounded-sm shadow-2xl pointer-events-none"
+            className="absolute top-4 left-4 right-4 z-20 bg-black/95 backdrop-blur-lg border border-brand-highlight/30 p-4 rounded-sm shadow-2xl pointer-events-none hidden md:block"
           >
             <div className="text-sm leading-relaxed text-white/90 whitespace-pre-line">
               {artist.tooltip}

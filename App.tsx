@@ -929,7 +929,7 @@ const App: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-[#1a1b3b] border border-white/10 p-8 md:p-12 overflow-hidden shadow-2xl"
+              className="relative w-full max-w-md bg-[#1a1b3b] border border-white/10 p-8 md:p-12 overflow-y-auto max-h-[90vh] custom-scrollbar shadow-2xl shadow-sky-500/10"
             >
               <button
                 onClick={() => setContactModalOpen(false)}
@@ -983,7 +983,7 @@ const App: React.FC = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-sm bg-[#1a1b3b] border border-white/10 p-8 md:p-12 overflow-hidden shadow-2xl flex flex-col items-center gap-6"
+              className="relative w-full max-w-sm bg-[#1a1b3b] border border-white/10 p-8 md:p-12 overflow-y-auto max-h-[90vh] custom-scrollbar shadow-2xl flex flex-col items-center gap-6"
             >
               <button
                 onClick={() => setWechatModalOpen(false)}
@@ -1029,7 +1029,7 @@ const App: React.FC = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl bg-[#1a1b3b] border border-white/10 p-8 md:p-12 shadow-2xl overflow-hidden rounded-sm"
+              className="relative w-full max-w-xl bg-[#1a1b3b] border border-white/10 p-8 md:p-12 shadow-2xl overflow-y-auto max-h-[90vh] custom-scrollbar rounded-sm"
             >
               <button
                 onClick={() => { setBookingModalOpen(false); setIsBookingSubmitted(false); }}
